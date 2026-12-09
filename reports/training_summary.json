@@ -1,0 +1,52 @@
+{
+  "fast": false,
+  "n_train": 67207,
+  "n_val": 14401,
+  "ridge": {
+    "val_mae": 4.683666454183633,
+    "alpha": 10000.0
+  },
+  "lightgbm": {
+    "val_mae": 4.049483282153309,
+    "params": {
+      "objective": "l1",
+      "learning_rate": 0.04153931094350827,
+      "num_leaves": 26,
+      "min_child_samples": 109,
+      "feature_fraction": 0.9552552224774239,
+      "bagging_fraction": 0.6600554755538103,
+      "lambda_l2": 0.005575131909462783,
+      "cat_smooth": 3.2246012103973656
+    },
+    "best_iteration": 92,
+    "n_trials": 40
+  },
+  "xgboost": {
+    "val_mae": 4.13055561251831,
+    "params": {
+      "objective": "reg:absoluteerror",
+      "learning_rate": 0.023808941335938777,
+      "max_depth": 8,
+      "min_child_weight": 17.577114170915234,
+      "subsample": 0.9573953019680641,
+      "colsample_bytree": 0.7676325683347962,
+      "reg_lambda": 0.005658098525089715
+    },
+    "best_iteration": 187,
+    "n_trials": 40
+  },
+  "selected_eta_model": "lightgbm",
+  "quantile": {
+    "val_coverage_p90_raw": 0.9010485382959517,
+    "conformal_offset_days": -0.036806165751480435,
+    "val_coverage_p90_conformal": 0.9000763835844733
+  },
+  "classifier": {
+    "best_iteration": 249,
+    "val_a_auc": 0.7716332911599301,
+    "val_b_auc_raw": 0.8035854545622064,
+    "train_base_rate": 0.08954424390316484,
+    "calibration": "isotonic on second half of validation"
+  },
+  "train_seconds": 425.2
+}

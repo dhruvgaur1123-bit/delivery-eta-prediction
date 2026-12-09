@@ -1,0 +1,155 @@
+{
+  "data_mode": "real",
+  "selected_eta_model": "lightgbm",
+  "test_period": [
+    "2018-06-20 20:51:47",
+    "2018-08-26 23:45:45"
+  ],
+  "split_sizes": {
+    "train": 67207,
+    "test": 14402,
+    "val": 14401
+  },
+  "validation": {
+    "ridge": 4.683666454183633,
+    "lightgbm": 4.049483282153309,
+    "xgboost": 4.13055561251831,
+    "quantile": {
+      "val_coverage_p90_raw": 0.9010485382959517,
+      "conformal_offset_days": -0.036806165751480435,
+      "val_coverage_p90_conformal": 0.9000763835844733
+    },
+    "optuna_trials": {
+      "lightgbm": 40,
+      "xgboost": 40
+    }
+  },
+  "test": {
+    "n": 14402,
+    "regression": {
+      "A_olist_estimate": {
+        "mae": 10.79427485878376,
+        "rmse": 13.172344291406148,
+        "mape_pct_actual_ge_1d": 169.77755920998464,
+        "smape_pct": 77.96278744035978
+      },
+      "B_ridge": {
+        "mae": 4.351178778323756,
+        "rmse": 5.833301907256491,
+        "mape_pct_actual_ge_1d": 61.57504866911717,
+        "smape_pct": 46.4976028799509
+      },
+      "C_lightgbm": {
+        "mae": 3.5644236443730093,
+        "rmse": 4.964050319944599,
+        "mape_pct_actual_ge_1d": 54.34959895972013,
+        "smape_pct": 40.13702380321828
+      },
+      "C_xgboost": {
+        "mae": 3.841342562654493,
+        "rmse": 5.192624946656357,
+        "mape_pct_actual_ge_1d": 59.74852512953923,
+        "smape_pct": 42.37734543278891
+      },
+      "D_lightgbm_p50": {
+        "mae": 3.5644236443730093,
+        "rmse": 4.964050319944599,
+        "mape_pct_actual_ge_1d": 54.34959895972013,
+        "smape_pct": 40.13702380321828
+      },
+      "selected_eta": {
+        "mae": 3.5644236443730093,
+        "rmse": 4.964050319944599,
+        "mape_pct_actual_ge_1d": 54.34959895972013,
+        "smape_pct": 40.13702380321828
+      }
+    },
+    "mae_diff_selected_minus_olist": {
+      "diff": -7.2298512144107505,
+      "ci95_low": -7.347276044453466,
+      "ci95_high": -7.1051446608996365,
+      "n_boot": 2000
+    },
+    "deadlines": {
+      "olist_estimate": {
+        "sla_capture_rate_pct": 93.40369393139841,
+        "over_buffer_days": 11.23045558935199,
+        "mean_promised_days": 18.60300118666003
+      },
+      "ours_p90_conformal": {
+        "sla_capture_rate_pct": 95.51451187335093,
+        "over_buffer_days": 9.272938498100213,
+        "mean_promised_days": 17.0166238812998
+      }
+    },
+    "matched_coverage": {
+      "target_coverage_pct": 93.40369393139841,
+      "quantile_alpha_used": 0.93,
+      "conformal_offset_days": 0.52807672681155,
+      "ours": {
+        "sla_capture_rate_pct": 97.28509929176504,
+        "over_buffer_days": 11.523772300485302,
+        "mean_promised_days": 19.446577222546136
+      },
+      "olist": {
+        "sla_capture_rate_pct": 93.40369393139841,
+        "over_buffer_days": 11.23045558935199,
+        "mean_promised_days": 18.60300118666003
+      },
+      "coverage_gap_pp": 3.881405360366628,
+      "coverage_within_1pp_or_higher": true,
+      "promise_reduction_days": -0.8435760358861053
+    },
+    "tighter_than_olist": {
+      "rule": "coverage >= Olist coverage - 1pp and mean promised days < Olist's",
+      "checks": {
+        "p90_conformal": {
+          "coverage_gap_pp": 2.1108179419525186,
+          "promise_reduction_days": 1.5863773053602301,
+          "over_buffer_reduction_days": 1.957517091251777,
+          "claim_allowed": true
+        },
+        "matched_coverage": {
+          "coverage_gap_pp": 3.881405360366628,
+          "promise_reduction_days": -0.8435760358861053,
+          "over_buffer_reduction_days": -0.29331671113331126,
+          "claim_allowed": false
+        }
+      },
+      "claim_allowed": true,
+      "basis": [
+        "p90_conformal"
+      ]
+    },
+    "late_risk": {
+      "test_late_rate": 0.06596306068601583,
+      "roc_auc": 0.6814983097798019,
+      "pr_auc": 0.10648789026725097,
+      "pr_auc_base_rate_baseline": 0.06596306068601583,
+      "brier": 0.06654935365569685,
+      "brier_base_rate_baseline": 0.06216800751286958,
+      "base_rate_used": 0.08954424390316484,
+      "roc_auc_uncalibrated": 0.6820736497801148,
+      "brier_skill_score": -0.07047589778263808
+    }
+  },
+  "strike_sensitivity": {
+    "applicable": false,
+    "reason": "Test purchases start 2018-06-20 20:51:47, after the 2018-05-21..2018-06-01 strike window (it falls in validation)."
+  },
+  "shap": {
+    "n_rows": 2000,
+    "top_features_mean_abs_shap_days": {
+      "corridor": 2.137468910621816,
+      "doy_cos": 1.1064717591361684,
+      "route_hist_delivery_days": 0.6752056666104603,
+      "haversine_distance_km": 0.5697502597306742,
+      "seller_hist_dispatch_days": 0.5323921052764381,
+      "seller_hist_delivery_days": 0.400009211067031,
+      "dow_cos": 0.3001785650202708,
+      "customer_state": 0.23772907782897457,
+      "freight_sum": 0.23327424074268666,
+      "customer_dist_to_capital_km": 0.22863093937585657
+    }
+  }
+}

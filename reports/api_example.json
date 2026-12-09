@@ -1,0 +1,34 @@
+{
+  "request": {
+    "seller_zip_code_prefix": 13023,
+    "customer_zip_code_prefix": 22790,
+    "product_weight_g": 1200,
+    "product_length_cm": 30,
+    "product_height_cm": 15,
+    "product_width_cm": 20,
+    "price": 129.9,
+    "freight_value": 18.5,
+    "purchase_timestamp": "2018-07-10T14:30:00",
+    "estimated_delivery_date": "2018-08-01T00:00:00"
+  },
+  "response": {
+    "predicted_eta_days": 13.809,
+    "sla_p90_days": 25.151,
+    "late_delivery_probability": 0.1884,
+    "top_delay_drivers": [
+      {
+        "feature": "Time of year",
+        "contribution_days": -2.287
+      },
+      {
+        "feature": "Shipping corridor (state to state)",
+        "contribution_days": 1.94
+      },
+      {
+        "feature": "Route's past delivery time",
+        "contribution_days": 1.471
+      }
+    ],
+    "warnings": []
+  }
+}
