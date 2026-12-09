@@ -1,0 +1,24 @@
+# data and artifacts (Olist data is CC BY-NC-SA 4.0 and is not redistributed)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+models/
+ci/
+
+# credentials
+kaggle.json
+.kaggle/
+.env
+*.env
+credentials.json
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+catboost_info/
+reports/training_summary_fast.json
