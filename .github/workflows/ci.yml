@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # CI runs on synthetic data in a scratch location so committed reports are untouched.
+      ETA_RAW_DIR: ${{ github.workspace }}/ci/raw
+      ETA_PROCESSED_DIR: ${{ github.workspace }}/ci/processed
+      ETA_MODELS_DIR: ${{ github.workspace }}/ci/models
+      ETA_REPORTS_DIR: ${{ github.workspace }}/ci/reports
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Generate synthetic Olist-schema data
+        run: python scripts/make_synthetic_olist.py --out "$ETA_RAW_DIR" --orders 8000
+      - name: Build features
+        run: python -m src.features
+      - name: Fast training
+        run: python -m src.train --fast
+      - name: Evaluate
+        run: python -m src.evaluate
+      - name: Tests
+        run: python -m pytest -q
